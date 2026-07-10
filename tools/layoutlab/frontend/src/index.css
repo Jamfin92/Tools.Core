@@ -128,3 +128,17 @@
     @apply font-sans;
     }
 }
+/* react-grid-layout chrome (Tailwind v4: overrides live here, no config file) */
+.react-grid-item.react-grid-placeholder {
+  background: var(--primary);
+  opacity: 0.15;
+  border-radius: var(--radius);
+}
+
+.react-grid-item > .react-resizable-handle {
+  z-index: 20;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  border-color: var(--muted-foreground);
+}
