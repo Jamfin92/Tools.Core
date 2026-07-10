@@ -11,7 +11,8 @@ Legend: 🟢 shipped · 🟡 in progress · ⚪ planned
 
 | Tool | Status | What it is |
 |---|---|---|
-| [layoutlab](tools/layoutlab/) | 🟡 | Drag-and-drop portal layout designer (shadcn + react-grid-layout). Templates are JSON — the input format for future portal pages. |
+| [layoutlab](tools/layoutlab/) | 🟢 | Drag-and-drop portal layout designer (shadcn + react-grid-layout). Templates are JSON — the input format for future portal pages. Released `layoutlab-v0.1.0`. |
+| [config-migrator](tools/config-migrator/) | 🟡 | web.config/app.config → appsettings.json converter with migration warnings. v0: appSettings (`:`-nested) + connectionStrings; next: env config diff, CLI batch mode. |
 
 ## Dev essentials — every-developer toolbox (offline-friendly)
 
@@ -31,7 +32,6 @@ console/Roslyn tools in the style of [linq2sql-decoupler](https://github.com/Jam
 
 | Tool | What it is | Notes |
 |---|---|---|
-| **config-migrator** | `web.config`/`app.config` → `appsettings.json` converter; side-by-side config diff across environments | High day-job value |
 | **packages-migrator** | `packages.config` → `PackageReference` converter + old-style csproj → SDK-style report | Console tool |
 | **framework-auditor** | Scans a Framework solution and reports modernization blockers: WebForms pages, WCF services, `System.Web` usage, packages without .NET-Core equivalents; outputs a migration-effort report | Roslyn |
 | **soap-tester** | WSDL/SOAP endpoint tester — Postman is weak here and legacy Framework shops live on SOAP | React + .NET backend for WSDL parsing |

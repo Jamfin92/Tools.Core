@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigMigrator.Api", "ConfigMigrator.Api\ConfigMigrator.Api.csproj", "{B89EB6FA-6814-4188-AE04-2AEB38631B15}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigMigrator.Api.Tests", "ConfigMigrator.Api.Tests\ConfigMigrator.Api.Tests.csproj", "{2339F27B-E6DC-45AF-9DC6-B4762C49D59B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B89EB6FA-6814-4188-AE04-2AEB38631B15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B89EB6FA-6814-4188-AE04-2AEB38631B15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B89EB6FA-6814-4188-AE04-2AEB38631B15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B89EB6FA-6814-4188-AE04-2AEB38631B15}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2339F27B-E6DC-45AF-9DC6-B4762C49D59B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2339F27B-E6DC-45AF-9DC6-B4762C49D59B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2339F27B-E6DC-45AF-9DC6-B4762C49D59B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2339F27B-E6DC-45AF-9DC6-B4762C49D59B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

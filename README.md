@@ -9,6 +9,7 @@ fits. See [ROADMAP.md](ROADMAP.md) for the complete tool catalog.
 | Tool | Description | Stack |
 |---|---|---|
 | [layoutlab](tools/layoutlab/) | Drag-and-drop portal layout designer: arrange, resize, and template shadcn widgets on a 12-column grid, then save/export layouts as JSON | React 19 + Vite + Tailwind v4 + shadcn/ui + react-grid-layout · .NET 8 minimal API + EF Core + SQLite |
+| [config-migrator](tools/config-migrator/) | web.config/app.config → appsettings.json converter with migration warnings for everything that must move to code | React 19 + Vite + Tailwind v4 + shadcn/ui · .NET 8 minimal API |
 
 ## Repository layout
 
