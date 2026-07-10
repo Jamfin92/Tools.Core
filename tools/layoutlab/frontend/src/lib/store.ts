@@ -41,9 +41,21 @@ function nextY(items: LayoutItem[]): number {
   return items.reduce((max, item) => Math.max(max, item.y + item.h), 0)
 }
 
+function itemKey(item: LayoutItem): string {
+  return [item.i, item.x, item.y, item.w, item.h, item.minW, item.minH, item.maxW, item.maxH, item.static].join("|")
+}
+
+function layoutsEqual(a: LayoutTemplate["layouts"], b: LayoutTemplate["layouts"]): boolean {
+  return ALL_BREAKPOINTS.every((bp) => {
+    const itemsA = a[bp] ?? []
+    const itemsB = b[bp] ?? []
+    return itemsA.length === itemsB.length && itemsA.every((item, i) => itemKey(item) === itemKey(itemsB[i]))
+  })
+}
+
 export const useEditorStore = create<EditorState>()(
   temporal(
-    (set) => ({
+    (set, get) => ({
       template: emptyTemplate(),
       templateId: null,
       previewMode: false,
@@ -113,8 +125,13 @@ export const useEditorStore = create<EditorState>()(
           },
         })),
 
-      updateLayouts: (layouts) =>
-        set((state) => ({ template: { ...state.template, layouts } })),
+      updateLayouts: (layouts) => {
+        // RGL echoes layout changes when the layouts prop updates (undo/redo,
+        // load). A no-op set would still register as an edit and wipe the
+        // redo stack, so drop semantically identical updates.
+        if (layoutsEqual(get().template.layouts, layouts)) return
+        set((state) => ({ template: { ...state.template, layouts } }))
+      },
 
       loadTemplate: (template, templateId) => set({ template, templateId }),
 
@@ -128,6 +145,16 @@ export const useEditorStore = create<EditorState>()(
       // Only the document participates in undo/redo — not UI flags.
       partialize: (state) => ({ template: state.template }),
       limit: 100,
+      // Drag/resize gestures emit a layout change per frame; grouping rapid
+      // updates makes one gesture equal one undo step.
+      handleSet: (handleSet) => {
+        let timer: ReturnType<typeof setTimeout> | undefined
+        return (state) => {
+          if (timer) return
+          handleSet(state)
+          timer = setTimeout(() => (timer = undefined), 300)
+        }
+      },
     },
   ),
 )
